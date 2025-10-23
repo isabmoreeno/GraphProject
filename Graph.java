@@ -1,13 +1,19 @@
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Set;
 
+/**
+ *
+ * @author amaffeis
+ */
 public class Graph<T> {
-    private LinearList<Vertex<T>> vertices;
+    // Mudança: Usando ArrayList para a lista principal de vértices
+    private ArrayList<Vertex<T>> vertices;
 
     public Graph() {
-        this.vertices = new LinearList<>();
+        this.vertices = new ArrayList<>();
     }
 
     /*
@@ -18,7 +24,8 @@ public class Graph<T> {
             System.out.println("Vértice " + data + " já existe.");
             return;
         }
-        vertices.append(new Node<>(new Vertex<>(data)));
+        // Mudança: Adiciona diretamente ao ArrayList
+        vertices.add(new Vertex<>(data)); 
     }
 
     /*
@@ -35,28 +42,28 @@ public class Graph<T> {
         }
 
         // Adiciona a conexão nos dois lados (não direcionado)
-        v1.getAdjacencyList().append(new Node<>(v2));
-        v2.getAdjacencyList().append(new Node<>(v1));
+        v1.getAdjacencyList().add(v2);
+        v2.getAdjacencyList().add(v1);
     }
 
     /*
      * Busca um vértice pelo seu valor
      */
     public Vertex<T> getVertex(T data) {
-        Node<Vertex<T>> current = vertices.getHead();
-        while (current != null) {
-            if (current.getData().getData().equals(data)) {
-                return current.getData();
+        // Mudança: Itera sobre o ArrayList
+        for (Vertex<T> current : vertices) {
+            if (current.getData().equals(data)) {
+                return current;
             }
-            current = current.getNext();
         }
         return null;
     }
 
-    /*
-     * Retorna a lista completa de vértices
+    /**
+     * Retorna a lista de todos os vértices do grafo.
      */
-    public LinearList<Vertex<T>> getVertices() {
+    // Mudança: O getter retorna o ArrayList
+    public ArrayList<Vertex<T>> getVertices() {
         return vertices;
     }
 
@@ -64,25 +71,21 @@ public class Graph<T> {
      * Imprime o grafo completo (lista de adjacência)
      */
     public void printGraph() {
-        Node<Vertex<T>> current = vertices.getHead();
-
-        while (current != null) {
-            Vertex<T> vertex = current.getData();
-            System.out.print(vertex + " -> ");
-            Node<Vertex<T>> adjNode = vertex.getAdjacencyList().getHead();
-
-            while (adjNode != null) {
-                System.out.print(adjNode.getData() + " ");
-                adjNode = adjNode.getNext();
+        // Mudança: Itera sobre o ArrayList de vértices
+        for (Vertex<T> vertex : vertices) {
+            System.out.print(vertex.getData() + " -> ");
+            
+            // Mudança: Itera sobre o ArrayList de adjacência
+            for (Vertex<T> adjVertex : vertex.getAdjacencyList()) {
+                System.out.print(adjVertex.getData() + " ");
             }
 
             System.out.println();
-            current = current.getNext();
         }
     }
 
     /*
-     * Busca em largura (BFS)
+     * Exemplo de busca em largura (BFS)
      */
     public void bfs(T start) {
         Vertex<T> startVertex = getVertex(start);
@@ -103,14 +106,12 @@ public class Graph<T> {
             Vertex<T> atual = fila.poll();
             System.out.print(atual.getData() + " ");
 
-            Node<Vertex<T>> adj = atual.getAdjacencyList().getHead();
-            while (adj != null) {
-                Vertex<T> vizinho = adj.getData();
+            // Mudança: Itera sobre o ArrayList de adjacência
+            for (Vertex<T> vizinho : atual.getAdjacencyList()) {
                 if (!visitados.contains(vizinho.getData())) {
                     fila.add(vizinho);
                     visitados.add(vizinho.getData());
                 }
-                adj = adj.getNext();
             }
         }
         System.out.println();

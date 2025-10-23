@@ -1,36 +1,45 @@
 import java.io.UnsupportedEncodingException;
 
+/**
+ *
+ * @author amaffeis
+ */
 public class Main {
     public static void main(String[] args) throws UnsupportedEncodingException {
         Graph<String> g = new Graph<>();
-
-        g.addVertex("Joao");
+        
+        // 1. Adicionar Vértices ao grafo
+        g.addVertex("Zé");
+        g.addVertex("João");
         g.addVertex("Maria");
         g.addVertex("Carlos");
-        g.addVertex("Camargo");
-        g.addVertex("Josue");
-        g.addVertex("Camila");
-
-        g.addEdge("Joao", "Maria");
+        g.addVertex("Ana");
+        g.addVertex("Paula");
+        
+        // 2. Adicionar Arestas ao grafo
+        g.addEdge("Zé", "João");
+        g.addEdge("João", "Maria");
         g.addEdge("Maria", "Carlos");
-        g.addEdge("Carlos", "Camargo");
-        g.addEdge("Camargo", "Josue");
-        g.addEdge("Josue", "Camila");
-        g.addEdge("Camila", "Maria");
-
+        g.addEdge("Carlos", "Ana");
+        g.addEdge("Ana", "Paula");
+        g.addEdge("Paula", "João");
+        g.addEdge("Ana", "João");
+        
+        // 3. Criar a Matriz de Adjacência usando o NOVO CONSTRUTOR:
+        // Passa o grafo 'g' como parâmetro.
+        GraphAdjacencyMatrix<String> matrix = new GraphAdjacencyMatrix<>(g); 
+        
         System.setOut(new java.io.PrintStream(System.out, true, "UTF-8"));
-
-        System.out.println("Lista de Adjacencia:");
+        
+        System.out.println("Lista de Adjacência:");
         g.printGraph();
-
-        System.out.println("\nMatriz de Adjacencia:");
-        GraphAdjacencyMatrix<String> matrix = new GraphAdjacencyMatrix<>(g);
+        
+        System.out.println("\nMatriz de Adjacência");
         matrix.printMatrix();
-
-        System.out.println();
+        System.out.println("\nÍndices dos Vértices:");
         matrix.printVertex();
 
         System.out.println();
-        g.bfs("Joao");
+        g.bfs("Zé");
     }
 }

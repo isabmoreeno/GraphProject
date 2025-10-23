@@ -1,17 +1,25 @@
+import java.util.ArrayList;
+
+/**
+ *
+ * @author amaffeis
+ */
 public class Vertex<T> {
     private final T data;
-    private final LinearList<Vertex<T>> adjacencyList;
+    // Mudança: Usando ArrayList nativo do Java
+    private final ArrayList<Vertex<T>> adjacencyList; 
 
     public Vertex(T data) {
         this.data = data;
-        this.adjacencyList = new LinearList<>();
+        this.adjacencyList = new ArrayList<>();
     }
 
     public T getData() {
         return data;
     }
 
-    public LinearList<Vertex<T>> getAdjacencyList() {
+    // Mudança: O getter retorna o ArrayList
+    public ArrayList<Vertex<T>> getAdjacencyList() {
         return adjacencyList;
     }
 
